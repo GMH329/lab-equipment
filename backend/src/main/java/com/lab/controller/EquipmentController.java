@@ -7,9 +7,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+/**
+ * 设备查询与借用。
+ *
+ * 改造点：
+ * 只是删掉了 @CrossOrigin(origins = "http://localhost:5174")，跨域改由 CorsConfig 统一处理。
+ * 业务逻辑（行锁 + 事务扣库存）保持原样，这是这个项目最值得讲的地方。
+ */
 @RestController
 @RequestMapping("/api/equipment")
-@CrossOrigin(origins = "http://localhost:5174")
 public class EquipmentController {
 
     @Autowired

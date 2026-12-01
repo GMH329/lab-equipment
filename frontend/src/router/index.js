@@ -13,4 +13,14 @@ const router = createRouter({
   routes
 })
 
+// 新增：路由守卫。没登录（localStorage 里没有 token）就只能停在登录页，
+// 直接输 /equipment 会被弹回 /login。
+router.beforeEach((to) => {
+  const token = localStorage.getItem('token')
+  if (to.path !== '/login' && !token) {
+    return '/login'
+  }
+  return true
+})
+
 export default router

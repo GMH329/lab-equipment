@@ -2,10 +2,13 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/lab_equipment?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
-    password: 329220
+    # 【重要】不要在这里写真实密码！这个文件是要推到 GitHub 的公开仓库。
+    # 下面用的是环境变量占位：优先读系统环境变量 DB_PASSWORD，读不到就用默认值 123456。
+    # 本地启动时，把自己的 MySQL 密码配到环境变量里，或者直接改这里的默认值但别提交。
+    password: ${DB_PASSWORD:123456}
   redis:
-    host: localhost
-    port: 6379
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
 
 server:
   port: 8080
